@@ -1435,6 +1435,7 @@ impl KauntoApp {
                         Vec2::new((ui.available_width() - 16.0).max(120.0), 14.0),
                         Sense::hover(),
                     );
+                    let p = ui.painter();
                     p.rect_filled(bar_rect, CornerRadius::same(7), pal.card_alt);
                     let fill_w = bar_rect.width() * anim_ratio.clamp(0.0, 1.0);
                     if fill_w > 2.0 {
