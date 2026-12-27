@@ -2,7 +2,6 @@ use eframe::egui;
 use egui::{Align2, Color32, CornerRadius, Margin, Pos2, Rect, RichText, Sense, Stroke, Vec2};
 use egui_plot::{Line, Plot, PlotBounds, PlotPoint, PlotPoints};
 use serde::{Deserialize, Serialize};
-use std::collections::HashSet;
 use std::f64::consts::{E, PI};
 use std::path::{Path, PathBuf};
 use std::time::Instant;
@@ -2318,8 +2317,6 @@ fn marching_squares(
     let eps = ((dx + dy) * 0.05).powi(2);
 
     let dist2 = |a: [f64; 2], b: [f64; 2]| (a[0] - b[0]).powi(2) + (a[1] - b[1]).powi(2);
-    let mut used_indices = HashSet::new();
-    let _ = &used_indices;
 
     for i in 0..raw_segs.len() {
         if used[i] {
